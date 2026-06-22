@@ -1,74 +1,131 @@
-# License Plate Recognition using OpenCV and Tesseract OCR
+# 🚗 License Plate Recognition using OpenCV and Tesseract
 
-## Overview
+**Current Version:** v1.0
 
-This project is a classical License Plate Recognition (LPR) system developed using Python, OpenCV, and Tesseract OCR. The system detects a vehicle's license plate from an image, extracts the plate region, preprocesses it, and recognizes the license number using Optical Character Recognition (OCR).
+## 📌 Project Overview
 
----
+This project implements an Automatic License Plate Recognition (ALPR) system using OpenCV and Tesseract OCR. The system detects a vehicle's license plate from an image, extracts the text using Optical Character Recognition (OCR), and formats the detected registration number.
 
-## Features
-
-* Detects license plate using contour detection
-* Extracts the license plate region
-* Converts the image to grayscale
-* Applies image preprocessing techniques
-* Performs OCR using Tesseract
-* Cleans OCR output using regular expressions
-* Splits recognized text according to the Indian license plate format
-* Applies pattern-aware correction for commonly confused OCR characters
+The project demonstrates classical computer vision techniques for license plate localization and OCR-based text recognition.
 
 ---
 
-## Technologies Used
+## ✨ Features
+
+* Detects license plates from vehicle images using contour detection.
+* Performs image preprocessing to improve OCR accuracy.
+* Extracts license plate text using Tesseract OCR.
+* Corrects common OCR character mistakes (e.g., O → 0, I → 1).
+* Formats the detected registration number.
+* Displays intermediate processing steps for visualization.
+
+---
+
+## 🛠 Technologies Used
 
 * Python
 * OpenCV
+* Tesseract OCR
 * NumPy
-* Pytesseract
 * Regular Expressions (re)
 
 ---
 
-## Project Workflow
-
-1. Read the input image
-2. Convert image to grayscale
-3. Apply Gaussian Blur
-4. Detect edges using Canny Edge Detection
-5. Find contours
-6. Detect the license plate region
-7. Crop and resize the plate
-8. Apply image preprocessing
-9. Perform OCR using Tesseract
-10. Clean OCR output
-11. Validate according to Indian license plate format
-12. Display the final recognized license number
-
----
-
-## Project Structure
+## 📂 Project Structure
 
 ```
-license-plate-recognition/
-│── day1.py
-│── images/
-│   ├── bike.jpeg
-│   └── car.jpeg
-│── README.md
+License-Plate-Recognition/
+│
+├── images/
+│   ├── test0.jpeg
+│   ├── test1.jpeg
+│   ├── test2.jpeg
+│   ├── test3.jpeg
+│   └── test4.jpeg
+│
+├── license_plate_recognition.py
+├── README.md
+└── requirements.txt
 ```
 
 ---
 
-## Future Improvements
+## ⚙️ Working Pipeline
 
-* Improve license plate detection accuracy
-* Support multiple license plate formats
-* Process video streams in real time
-* Integrate YOLO for object detection
-* Compare Tesseract with EasyOCR
+1. Read the input image.
+2. Convert the image to grayscale.
+3. Apply Gaussian Blur.
+4. Detect edges using the Canny Edge Detector.
+5. Find contours and identify the license plate region.
+6. Crop the detected license plate.
+7. Preprocess the cropped plate.
+8. Perform OCR using Tesseract.
+9. Clean and format the extracted text.
+10. Display the final detected license plate.
 
 ---
 
-## Author
+## 🚀 How to Run
 
-Ananya Singh
+1. Install the required libraries:
+
+```
+pip install opencv-python pytesseract numpy
+```
+
+2. Install Tesseract OCR and update the installation path in the code if necessary.
+
+3. Place the test image inside the `images` folder.
+
+4. Run:
+
+```
+python license_plate_recognition.py
+```
+
+---
+
+## 📊 Sample Results
+
+The system successfully detects and recognizes license plates from several standard Indian vehicle images.
+
+Example Output:
+
+```
+Raw OCR:
+MH20EJ0364
+
+Cleaned OCR:
+MH20EJ0364
+
+Final Plate:
+MH 20 EJ 0364
+```
+
+---
+
+## ⚠️ Limitations
+
+* Works best for clear, front-facing license plates.
+* Performance decreases for highly tilted or rotated plates.
+* Detection accuracy may reduce for motorcycle plates and complex backgrounds.
+* Supports primarily standard Indian license plate formats.
+
+---
+
+## 🔮 Future Improvements
+
+* Replace contour-based detection with YOLOv8 for improved localization.
+* Integrate EasyOCR for better recognition accuracy.
+* Support multiple Indian license plate formats.
+* Improve detection under varying lighting and viewing angles.
+
+---
+
+## 👩‍💻 Author
+
+**Ananya Singh**
+
+
+
+
