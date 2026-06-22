@@ -4,16 +4,31 @@ import pytesseract
 
 pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
-img = cv2.imread(r"C:\LPR Project\images\bike.jpeg")
-orig = img.copy()
+image_name = input("Enter image name (e.g., test0.jpeg): ")
 
+img = cv2.imread(rf"C:\LPR Project\images\{image_name}")
+
+if img is None:
+    print("Error: Could not load image.")
+    exit()
+
+orig = img.copy()
+ 
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
 blur = cv2.GaussianBlur(gray, (5,5), 0)
+
 edges = cv2.Canny(blur, 50, 150)
+
 
 contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
 
+
 plate = None
+
+best_contour = None
+best_area = 0
+
 
 for cnt in contours:
 
@@ -23,26 +38,46 @@ for cnt in contours:
 
         peri = cv2.arcLength(cnt, True)
         approx = cv2.approxPolyDP(cnt, 0.02 * peri, True)
+        x, y, w, h = cv2.boundingRect(cnt)
+        aspect_ratio = w / h
 
         if len(approx) == 4:
 
             x, y, w, h = cv2.boundingRect(cnt)
+            aspect_ratio = w / h
+            if aspect_ratio < 1.3:
+                continue
 
-            plate = orig[y:y+h, x:x+w]
+            if area > best_area:
+                best_area = area
+                best_contour = cnt
 
-            plate = cv2.resize(plate, None, fx=6, fy=6, interpolation=cv2.INTER_CUBIC)
 
-            h2, w2 = plate.shape[:2]
+if best_contour is not None:
 
-            plate = plate[
-                int(0.08*h2):int(0.92*h2),
-                int(0.03*w2):int(0.97*w2)
-            ]
+    x, y, w, h = cv2.boundingRect(best_contour)
 
-            cv2.rectangle(orig, (x,y), (x+w, y+h), (0,0,255), 3)
+    plate = orig[y:y+h, x:x+w]
 
-            break
+    plate = cv2.resize(
+        plate,
+        None,
+        fx=6,
+        fy=6,
+        interpolation=cv2.INTER_CUBIC
+    )
 
+    h2, w2 = plate.shape[:2]
+
+    plate = plate[
+        int(0.08*h2):int(0.92*h2),
+        int(0.03*w2):int(0.97*w2)
+    ]
+
+    cv2.rectangle(orig, (x,y), (x+w,y+h), (0,0,255), 3)
+    
+else:
+    print("No license plate detected.")
 
 cv2.imshow("Detected Plate", orig)
 
